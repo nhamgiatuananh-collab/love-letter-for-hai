@@ -1,0 +1,1371 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>💖 Maximalism Love Letter 💖</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;700;900&family=Bangers&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    /* ============================================
+       DESIGN TOKENS
+       ============================================ */
+    :root {
+      --bg: #0D0D1A;
+      --fg: #FFFFFF;
+      --muted: #2D1B4E;
+      --accent: #FF3AF2;
+      --secondary: #00F5D4;
+      --tertiary: #FFE600;
+      --quaternary: #FF6B35;
+      --quinary: #7B2FFF;
+      --border: #FF3AF2;
+    }
+
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg);
+      color: var(--fg);
+      min-height: 100vh;
+      overflow-x: hidden;
+      line-height: 1.625;
+      position: relative;
+    }
+
+    /* ============================================
+       GLOBAL BACKGROUND PATTERNS
+       ============================================ */
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image:
+        radial-gradient(circle, var(--accent) 1.5px, transparent 1.5px),
+        repeating-linear-gradient(
+          45deg,
+          transparent,
+          transparent 10px,
+          rgba(255, 230, 0, 0.06) 10px,
+          rgba(255, 230, 0, 0.06) 20px
+        );
+      background-size: 24px 24px, 100% 100%;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.35;
+    }
+
+    body::after {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background:
+        radial-gradient(ellipse at 20% 30%, rgba(255, 58, 242, 0.12) 0%, transparent 50%),
+        radial-gradient(ellipse at 80% 70%, rgba(0, 245, 212, 0.12) 0%, transparent 50%),
+        radial-gradient(ellipse at 50% 50%, rgba(123, 47, 255, 0.08) 0%, transparent 60%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ============================================
+       FLOATING HEARTS CONTAINER
+       ============================================ */
+    .hearts-container {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .floating-heart {
+      position: absolute;
+      font-size: 1.5rem;
+      opacity: 0.7;
+      animation: floatUp linear infinite;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(100vh) rotate(0deg) scale(0.5);
+        opacity: 0;
+      }
+      10% { opacity: 0.8; }
+      90% { opacity: 0.8; }
+      100% {
+        transform: translateY(-10vh) rotate(360deg) scale(1);
+        opacity: 0;
+      }
+    }
+
+    /* ============================================
+       LAYOUT
+       ============================================ */
+    .container {
+      position: relative;
+      z-index: 10;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    section {
+      padding: 6rem 0;
+      position: relative;
+    }
+
+    /* ============================================
+       KEYFRAME ANIMATIONS
+       ============================================ */
+    @keyframes float {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-20px) rotate(5deg); }
+    }
+
+    @keyframes floatReverse {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(20px) rotate(-5deg); }
+    }
+
+    @keyframes wiggle {
+      0%, 100% { transform: rotate(-3deg); }
+      50% { transform: rotate(3deg); }
+    }
+
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 20px rgba(255, 58, 242, 0.5); }
+      50% { box-shadow: 0 0 40px rgba(255, 58, 242, 0.8), 0 0 60px rgba(0, 245, 212, 0.5); }
+    }
+
+    @keyframes gradientShift {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+
+    @keyframes bounceSubtle {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    @keyframes fadeInDown {
+      from {
+        opacity: 0;
+        transform: translateY(-40px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(40px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes sparkleAnim {
+      0% {
+        opacity: 1;
+        transform: translate(0, 0) scale(1) rotate(0deg);
+      }
+      100% {
+        opacity: 0;
+        transform: translate(var(--tx), var(--ty)) scale(0) rotate(360deg);
+      }
+    }
+
+    @keyframes musicPulse {
+      0%, 100% {
+        box-shadow: 0 0 20px rgba(255, 58, 242, 0.5), 4px 4px 0 var(--secondary);
+      }
+      50% {
+        box-shadow: 0 0 40px rgba(255, 58, 242, 0.8), 0 0 60px rgba(0, 245, 212, 0.5), 8px 8px 0 var(--secondary);
+      }
+    }
+
+    /* ============================================
+       HERO SECTION
+       ============================================ */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-title {
+      font-family: 'Bangers', cursive;
+      font-size: clamp(4rem, 14vw, 9rem);
+      color: var(--fg);
+      margin-bottom: 1rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      line-height: 1;
+      text-shadow:
+        4px 4px 0px var(--quinary),
+        8px 8px 0px var(--accent),
+        12px 12px 0px var(--secondary);
+      background: linear-gradient(90deg, var(--accent), var(--secondary), var(--tertiary), var(--accent));
+      background-size: 300% 100%;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: gradientShift 4s ease infinite;
+      will-change: background-position;
+    }
+
+    .hero-subtitle {
+      font-size: clamp(1.1rem, 4vw, 1.5rem);
+      color: rgba(255, 255, 255, 0.85);
+      font-weight: 500;
+      line-height: 1.6;
+      text-shadow: 2px 2px 0px var(--quinary);
+      animation: fadeInUp 1s ease-out 0.5s both;
+    }
+
+    /* Massive Background Typography */
+    .bg-text {
+      position: absolute;
+      font-family: 'Bangers', cursive;
+      font-size: clamp(8rem, 25vw, 18rem);
+      opacity: 0.06;
+      color: var(--accent);
+      pointer-events: none;
+      user-select: none;
+      z-index: 0;
+      white-space: nowrap;
+    }
+
+    .bg-text-1 {
+      top: 5%;
+      left: -10%;
+      transform: rotate(-15deg);
+    }
+
+    .bg-text-2 {
+      bottom: 10%;
+      right: -15%;
+      transform: rotate(12deg);
+      color: var(--secondary);
+    }
+
+    /* Floating Decorative Shapes */
+    .floating-shape {
+      position: absolute;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .shape-star { animation: float 6s ease-in-out infinite, wiggle 1s ease-in-out infinite; }
+    .shape-circle { animation: floatReverse 5s ease-in-out infinite; }
+    .shape-sparkle { animation: spinSlow 20s linear infinite; }
+
+    /* ============================================
+       STATS SECTION (Maximalist Cards)
+       ============================================ */
+    .stats-section {
+      background:
+        radial-gradient(ellipse at 30% 50%, rgba(0, 245, 212, 0.08) 0%, transparent 60%),
+        conic-gradient(
+          from 90deg at 1px 1px,
+          transparent 90deg,
+          rgba(255, 58, 242, 0.04) 0
+        );
+      background-size: 100% 100%, 40px 40px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .stat-card {
+      background: rgba(45, 27, 78, 0.8);
+      backdrop-filter: blur(8px);
+      border-radius: 24px;
+      padding: 2rem;
+      position: relative;
+      overflow: hidden;
+      transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    }
+
+    .stat-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-image:
+        radial-gradient(circle, var(--secondary) 1px, transparent 1px);
+      background-size: 20px 20px;
+      opacity: 0.06;
+      pointer-events: none;
+    }
+
+    .stat-card:nth-child(1) {
+      border: 4px solid var(--tertiary);
+      box-shadow: 8px 8px 0 var(--quaternary), 16px 16px 0 var(--accent);
+      transform: rotate(-1deg);
+    }
+
+    .stat-card:nth-child(2) {
+      border: 4px solid var(--secondary);
+      box-shadow: 8px 8px 0 var(--accent), 16px 16px 0 var(--quinary);
+      transform: rotate(1deg) translateY(1rem);
+    }
+
+    .stat-card:nth-child(3) {
+      border: 4px dashed var(--accent);
+      box-shadow: 8px 8px 0 var(--secondary), 16px 16px 0 var(--tertiary);
+      transform: rotate(-0.5deg);
+    }
+
+    .stat-card:hover {
+      transform: scale(1.03) rotate(0deg);
+      box-shadow: 12px 12px 0 var(--quaternary), 24px 24px 0 var(--accent), 0 0 40px rgba(255, 58, 242, 0.4);
+    }
+
+    .stat-icon {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+      display: block;
+      filter: drop-shadow(0 0 10px var(--accent));
+    }
+
+    .stat-number {
+      font-family: 'Outfit', sans-serif;
+      font-size: clamp(2rem, 6vw, 3rem);
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 0.5rem;
+    }
+
+    .stat-card:nth-child(1) .stat-number {
+      color: var(--tertiary);
+      text-shadow: 2px 2px 0px var(--quinary), 4px 4px 0px var(--accent);
+    }
+
+    .stat-card:nth-child(2) .stat-number {
+      color: var(--secondary);
+      text-shadow: 2px 2px 0px var(--quinary), 4px 4px 0px var(--accent);
+    }
+
+    .stat-card:nth-child(3) .stat-number {
+      color: var(--accent);
+      text-shadow: 2px 2px 0px var(--quinary), 4px 4px 0px var(--secondary);
+    }
+
+    .stat-label {
+      font-size: 1rem;
+      color: rgba(255, 255, 255, 0.8);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+
+    .stat-description {
+      font-size: 0.9rem;
+      color: rgba(255, 255, 255, 0.6);
+      margin-top: 0.75rem;
+      line-height: 1.6;
+    }
+
+    /* ============================================
+       ENVELOPE / LOVE LETTER SECTION
+       ============================================ */
+    .letter-section {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background:
+        radial-gradient(ellipse at 70% 30%, rgba(123, 47, 255, 0.1) 0%, transparent 60%),
+        repeating-linear-gradient(
+          30deg,
+          transparent,
+          transparent 8px,
+          rgba(0, 245, 212, 0.04) 8px,
+          rgba(0, 245, 212, 0.04) 16px
+        );
+    }
+
+    .envelope-wrapper {
+      perspective: 1000px;
+      margin: 0 auto 3rem;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .envelope {
+      position: relative;
+      width: clamp(280px, 70vw, 380px);
+      height: clamp(180px, 45vw, 240px);
+      transition: transform 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    }
+
+    .envelope:hover {
+      transform: scale(1.08) rotate(-2deg);
+    }
+
+    .envelope-body {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(145deg, var(--muted), #3D2B5E);
+      border-radius: 24px;
+      border: 4px solid var(--tertiary);
+      box-shadow:
+        0 0 30px rgba(255, 58, 242, 0.5),
+        0 0 60px rgba(0, 245, 212, 0.3),
+        8px 8px 0 var(--quaternary),
+        16px 16px 0 var(--accent);
+      overflow: hidden;
+    }
+
+    .envelope-body::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-image:
+        conic-gradient(
+          from 90deg at 1px 1px,
+          transparent 90deg,
+          rgba(0, 245, 212, 0.06) 0
+        );
+      background-size: 40px 40px;
+      pointer-events: none;
+    }
+
+    .envelope-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 50%;
+      background: linear-gradient(145deg, #3D2B5E, var(--muted));
+      clip-path: polygon(0 0, 50% 100%, 100% 0);
+      transform-origin: top center;
+      transition: transform 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+      z-index: 2;
+      border: 4px solid var(--secondary);
+      border-bottom: none;
+    }
+
+    .envelope.opened .envelope-flap {
+      transform: rotateX(180deg);
+    }
+
+    .envelope-heart {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 3.5rem;
+      z-index: 1;
+      animation: pulseGlow 2s ease-in-out infinite;
+      filter: drop-shadow(0 0 20px var(--accent));
+    }
+
+    .envelope-label {
+      position: absolute;
+      bottom: -3rem;
+      left: 50%;
+      transform: translateX(-50%);
+      font-family: 'Outfit', sans-serif;
+      font-size: 1rem;
+      color: var(--tertiary);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      white-space: nowrap;
+      animation: bounceSubtle 2s ease-in-out infinite;
+      text-shadow: 2px 2px 0px var(--accent);
+    }
+
+    /* Full Letter Container */
+    .letter-container {
+      max-width: 800px;
+      margin: 0 auto;
+      background: linear-gradient(145deg, rgba(45, 27, 78, 0.9), rgba(61, 43, 94, 0.85));
+      backdrop-filter: blur(12px);
+      border-radius: 24px;
+      padding: clamp(2rem, 6vw, 3.5rem);
+      border: 4px solid var(--accent);
+      opacity: 0;
+      transform: translateY(30px) scale(0.95) rotate(-1deg);
+      transition: all 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+      position: relative;
+      overflow: hidden;
+      box-shadow:
+        0 0 40px rgba(255, 58, 242, 0.4),
+        12px 12px 0 var(--secondary),
+        24px 24px 0 var(--quinary);
+    }
+
+    .letter-container::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-image:
+        radial-gradient(circle, var(--secondary) 1px, transparent 1px);
+      background-size: 20px 20px;
+      opacity: 0.06;
+      pointer-events: none;
+    }
+
+    .letter-container.visible {
+      opacity: 1;
+      transform: translateY(0) scale(1) rotate(0deg);
+    }
+
+    .letter-container.visible:hover {
+      box-shadow:
+        0 0 60px rgba(255, 58, 242, 0.6),
+        16px 16px 0 var(--secondary),
+        32px 32px 0 var(--quinary);
+    }
+
+    .letter-header {
+      font-family: 'Outfit', sans-serif;
+      font-size: clamp(1.5rem, 5vw, 2.25rem);
+      color: var(--fg);
+      text-align: center;
+      margin-bottom: 2rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      text-shadow:
+        2px 2px 0px var(--quinary),
+        4px 4px 0px var(--accent);
+      position: relative;
+    }
+
+    .letter-header::after {
+      content: '';
+      display: block;
+      width: 60%;
+      height: 4px;
+      background: linear-gradient(90deg, var(--accent), var(--secondary), var(--tertiary));
+      margin: 1rem auto 0;
+      border-radius: 2px;
+    }
+
+    .letter-body {
+      font-size: clamp(1rem, 3.5vw, 1.15rem);
+      line-height: 1.8;
+      color: rgba(255, 255, 255, 0.9);
+      margin-bottom: 2rem;
+    }
+
+    .letter-body p {
+      margin-bottom: 1.25rem;
+    }
+
+    .letter-body strong {
+      color: var(--secondary);
+      font-weight: 700;
+    }
+
+    .letter-body em {
+      color: var(--tertiary);
+      font-style: normal;
+      font-weight: 700;
+    }
+
+    .letter-signature {
+      font-family: 'Outfit', sans-serif;
+      font-size: clamp(1.2rem, 4vw, 1.5rem);
+      color: var(--secondary);
+      text-align: right;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      text-shadow: 2px 2px 0px var(--accent);
+      margin-top: 2rem;
+    }
+
+    /* ============================================
+       LAYERS SECTION (3D Cards)
+       ============================================ */
+    .layers-section {
+      background:
+        radial-gradient(ellipse at 20% 80%, rgba(255, 107, 53, 0.1) 0%, transparent 60%),
+        repeating-linear-gradient(
+          60deg,
+          transparent,
+          transparent 12px,
+          rgba(123, 47, 255, 0.04) 12px,
+          rgba(123, 47, 255, 0.04) 24px
+        );
+    }
+
+    .section-title {
+      font-family: 'Bangers', cursive;
+      font-size: clamp(2.5rem, 8vw, 4.5rem);
+      color: var(--fg);
+      text-align: center;
+      margin-bottom: 1rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      line-height: 1.1;
+      text-shadow:
+        3px 3px 0px var(--quinary),
+        6px 6px 0px var(--accent),
+        9px 9px 0px var(--secondary);
+    }
+
+    .section-subtitle {
+      font-size: clamp(1rem, 3vw, 1.25rem);
+      color: rgba(255, 255, 255, 0.7);
+      text-align: center;
+      margin-bottom: 3rem;
+      font-weight: 500;
+      text-shadow: 2px 2px 0px var(--quinary);
+    }
+
+    .layers-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .layer-card {
+      background: rgba(45, 27, 78, 0.85);
+      backdrop-filter: blur(8px);
+      border-radius: 24px;
+      padding: 2.5rem;
+      position: relative;
+      overflow: hidden;
+      transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    }
+
+    .layer-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-image:
+        repeating-linear-gradient(
+          45deg,
+          transparent,
+          transparent 8px,
+          rgba(255, 230, 0, 0.04) 8px,
+          rgba(255, 230, 0, 0.04) 16px
+        );
+      pointer-events: none;
+    }
+
+    .layer-card:nth-child(1) {
+      border: 4px solid var(--secondary);
+      box-shadow: 8px 8px 0 var(--tertiary), 16px 16px 0 var(--quaternary);
+      transform: rotate(-1.5deg);
+    }
+
+    .layer-card:nth-child(2) {
+      border: 4px solid var(--quaternary);
+      box-shadow: 8px 8px 0 var(--accent), 16px 16px 0 var(--secondary);
+      transform: rotate(1deg) translateY(1.5rem);
+    }
+
+    .layer-card:nth-child(3) {
+      border: 4px dashed var(--tertiary);
+      box-shadow: 8px 8px 0 var(--quinary), 16px 16px 0 var(--accent);
+      transform: rotate(-0.5deg);
+    }
+
+    .layer-card:hover {
+      transform: scale(1.04) rotate(0deg) translateY(0);
+      box-shadow: 12px 12px 0 var(--tertiary), 24px 24px 0 var(--quaternary), 0 0 50px rgba(0, 245, 212, 0.4);
+    }
+
+    .layer-icon {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+      display: block;
+      filter: drop-shadow(0 0 15px var(--secondary));
+    }
+
+    .layer-title {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.5rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 0.75rem;
+      text-shadow: 2px 2px 0px var(--quinary), 4px 4px 0px var(--accent);
+    }
+
+    .layer-card:nth-child(1) .layer-title { color: var(--secondary); }
+    .layer-card:nth-child(2) .layer-title { color: var(--quaternary); }
+    .layer-card:nth-child(3) .layer-title { color: var(--tertiary); }
+
+    .layer-description {
+      font-size: 1rem;
+      color: rgba(255, 255, 255, 0.75);
+      line-height: 1.7;
+    }
+
+    /* ============================================
+       NEON BUTTON
+       ============================================ */
+    .neon-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 1.25rem 2.5rem;
+      font-family: 'Outfit', sans-serif;
+      font-size: clamp(1rem, 3.5vw, 1.25rem);
+      font-weight: 900;
+      color: var(--fg);
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      background: linear-gradient(135deg, var(--accent), var(--quinary), var(--secondary));
+      background-size: 200% 200%;
+      border: 4px solid var(--tertiary);
+      border-radius: 9999px;
+      cursor: pointer;
+      box-shadow:
+        0 0 30px rgba(255, 58, 242, 0.5),
+        0 0 60px rgba(0, 245, 212, 0.3),
+        8px 8px 0 var(--tertiary),
+        16px 16px 0 var(--quaternary);
+      transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+      margin: 2rem auto;
+      animation: gradientShift 4s ease infinite;
+      will-change: transform, box-shadow, background-position;
+      position: relative;
+    }
+
+    .neon-button:hover {
+      transform: translateY(-4px) scale(1.1) rotate(-2deg);
+      box-shadow:
+        0 0 50px rgba(255, 58, 242, 0.7),
+        0 0 80px rgba(0, 245, 212, 0.5),
+        12px 12px 0 var(--tertiary),
+        24px 24px 0 var(--quaternary);
+    }
+
+    .neon-button:active {
+      transform: translateY(0) scale(0.95);
+      box-shadow:
+        0 0 20px rgba(255, 58, 242, 0.3),
+        4px 4px 0 var(--tertiary),
+        8px 8px 0 var(--quaternary);
+    }
+
+    .neon-button:focus-visible {
+      outline: 4px dashed var(--secondary);
+      outline-offset: 8px;
+    }
+
+    /* Hidden Message */
+    .hidden-message {
+      max-width: 500px;
+      margin: 0 auto;
+      padding: 2rem 2.5rem;
+      background: linear-gradient(145deg, rgba(45, 27, 78, 0.95), rgba(61, 43, 94, 0.85));
+      backdrop-filter: blur(8px);
+      border-radius: 24px;
+      text-align: center;
+      font-size: clamp(1.25rem, 4.5vw, 1.5rem);
+      color: var(--fg);
+      font-weight: 700;
+      border: 4px dashed var(--secondary);
+      opacity: 0;
+      transform: scale(0.7) rotate(3deg);
+      transition: all 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+      pointer-events: none;
+      box-shadow:
+        0 0 30px rgba(0, 245, 212, 0.4),
+        8px 8px 0 var(--accent),
+        16px 16px 0 var(--tertiary);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hidden-message::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-image:
+        repeating-linear-gradient(
+          30deg,
+          transparent,
+          transparent 8px,
+          rgba(255, 58, 242, 0.06) 8px,
+          rgba(255, 58, 242, 0.06) 16px
+        );
+      pointer-events: none;
+    }
+
+    .hidden-message.visible {
+      opacity: 1;
+      transform: scale(1) rotate(0deg);
+      pointer-events: auto;
+    }
+
+    .hidden-message.visible:hover {
+      transform: scale(1.03) rotate(-1deg);
+      box-shadow:
+        0 0 50px rgba(0, 245, 212, 0.6),
+        12px 12px 0 var(--accent),
+        24px 24px 0 var(--tertiary);
+    }
+
+    /* ============================================
+       FEATURE CARDS (Things I Love)
+       ============================================ */
+    .features-section {
+      background:
+        radial-gradient(ellipse at 80% 20%, rgba(255, 58, 242, 0.1) 0%, transparent 60%),
+        conic-gradient(
+          from 90deg at 1px 1px,
+          transparent 90deg,
+          rgba(0, 245, 212, 0.04) 0
+        );
+      background-size: 100% 100%, 40px 40px;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .feature-card {
+      background: rgba(45, 27, 78, 0.8);
+      backdrop-filter: blur(8px);
+      border-radius: 24px;
+      padding: 2rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    }
+
+    .feature-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-image:
+        radial-gradient(circle, var(--accent) 1px, transparent 1px);
+      background-size: 16px 16px;
+      opacity: 0.05;
+      pointer-events: none;
+    }
+
+    .feature-card:nth-child(1) {
+      border: 4px solid var(--accent);
+      box-shadow: 8px 8px 0 var(--tertiary), 16px 16px 0 var(--quinary);
+      transform: rotate(-1deg);
+    }
+
+    .feature-card:nth-child(2) {
+      border: 4px solid var(--quinary);
+      box-shadow: 8px 8px 0 var(--secondary), 16px 16px 0 var(--accent);
+      transform: rotate(1.5deg) translateY(1rem);
+    }
+
+    .feature-card:nth-child(3) {
+      border: 4px dashed var(--tertiary);
+      box-shadow: 8px 8px 0 var(--quaternary), 16px 16px 0 var(--secondary);
+      transform: rotate(-0.5deg);
+    }
+
+    .feature-card:hover {
+      transform: scale(1.05) rotate(0deg) translateY(0);
+      box-shadow: 12px 12px 0 var(--tertiary), 24px 24px 0 var(--quinary), 0 0 40px rgba(255, 58, 242, 0.4);
+    }
+
+    .feature-icon {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+      display: block;
+      filter: drop-shadow(0 0 10px var(--accent));
+    }
+
+    .feature-title {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.25rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 0.5rem;
+      text-shadow: 2px 2px 0px var(--quinary);
+    }
+
+    .feature-description {
+      font-size: 0.95rem;
+      color: rgba(255, 255, 255, 0.7);
+      line-height: 1.6;
+    }
+
+    /* ============================================
+       MUSIC TOGGLE
+       ============================================ */
+    .music-toggle {
+      position: fixed;
+      bottom: 1.5rem;
+      right: 1.5rem;
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--quinary));
+      border: 4px solid var(--tertiary);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      z-index: 50;
+      box-shadow:
+        0 0 20px rgba(255, 58, 242, 0.5),
+        4px 4px 0 var(--secondary);
+      transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    }
+
+    .music-toggle:hover {
+      transform: scale(1.15) rotate(10deg);
+      box-shadow:
+        0 0 40px rgba(255, 58, 242, 0.7),
+        8px 8px 0 var(--secondary);
+    }
+
+    .music-toggle.playing {
+      animation: musicPulse 2s ease-in-out infinite;
+    }
+
+    /* ============================================
+       FOOTER
+       ============================================ */
+    .footer {
+      text-align: center;
+      padding: 3rem 1.5rem;
+      font-size: 1rem;
+      color: rgba(255, 255, 255, 0.7);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      text-shadow: 2px 2px 0px var(--quinary);
+      border: 2px dashed var(--quinary);
+      border-radius: 9999px;
+      background: rgba(45, 27, 78, 0.5);
+      max-width: 400px;
+      margin: 0 auto 3rem;
+    }
+
+    .footer span {
+      color: var(--accent);
+      text-shadow: 0 0 10px rgba(255, 58, 242, 0.5);
+    }
+
+    /* ============================================
+       SPARKLE EFFECT
+       ============================================ */
+    .sparkle {
+      position: fixed;
+      pointer-events: none;
+      font-size: 1.75rem;
+      animation: sparkleAnim 1s ease-out forwards;
+      z-index: 100;
+    }
+
+    /* ============================================
+       RESPONSIVE DESIGN
+       ============================================ */
+    @media (max-width: 768px) {
+      section {
+        padding: 4rem 0;
+      }
+
+      .bg-text {
+        font-size: 6rem;
+      }
+
+      .floating-shape {
+        display: none;
+      }
+
+      .stats-grid,
+      .layers-grid,
+      .features-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .stat-card,
+      .layer-card,
+      .feature-card {
+        transform: none !important;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .hero-title {
+        font-size: 3rem;
+      }
+
+      .envelope {
+        width: 260px;
+        height: 170px;
+      }
+
+      .section-title {
+        font-size: 2rem;
+      }
+    }
+
+    /* ============================================
+       REDUCED MOTION
+       ============================================ */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.15s !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Floating Hearts Background -->
+  <div class="hearts-container" id="heartsContainer"></div>
+
+  <!-- Background Typography -->
+  <div class="bg-text bg-text-1" aria-hidden="true">LOVE</div>
+  <div class="bg-text bg-text-2" aria-hidden="true">YESSS</div>
+
+  <!-- Floating Decorative Shapes -->
+  <div class="floating-shape shape-star" style="top: 10%; left: 5%; font-size: 2rem; color: var(--tertiary);" aria-hidden="true">⭐</div>
+  <div class="floating-shape shape-circle" style="top: 20%; right: 8%; width: 40px; height: 40px; border: 4px solid var(--secondary); border-radius: 50%;" aria-hidden="true"></div>
+  <div class="floating-shape shape-sparkle" style="bottom: 30%; left: 10%; font-size: 2.5rem; color: var(--quinary);" aria-hidden="true">✨</div>
+  <div class="floating-shape shape-star" style="bottom: 15%; right: 12%; font-size: 1.5rem; color: var(--accent);" aria-hidden="true">💫</div>
+  <div class="floating-shape shape-circle" style="top: 40%; left: 3%; width: 24px; height: 24px; background: var(--quaternary); border-radius: 4px; transform: rotate(45deg);" aria-hidden="true"></div>
+  <div class="floating-shape shape-sparkle" style="top: 60%; right: 5%; font-size: 1.5rem; color: var(--tertiary);" aria-hidden="true">🌟</div>
+
+  <!-- Main Content -->
+  <main>
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container">
+        <h1 class="hero-title">Hey Hải 💖</h1>
+        <p class="hero-subtitle">Tớ làm cái này cho cậu đó 🥺</p>
+      </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats-section">
+      <div class="container">
+        <h2 class="section-title" style="margin-bottom: 3rem;">Bảng Thống Kê Tình Yêu 💕</h2>
+        <div class="stats-grid">
+          <div class="stat-card">
+            <span class="stat-icon">🥰</span>
+            <div class="stat-number">500K+</div>
+            <div class="stat-label">Khoảnh Khắc Cậu Làm Tớ Mỉm Cười</div>
+            <p class="stat-description">Mỗi khi cậu gửi một emoji, mỗi khi cậu vô tình vuốt tóc... mỗi giây phút đó đều được ghi lại và nhân lên thành vô hạn niềm vui.</p>
+          </div>
+          <div class="stat-card">
+            <span class="stat-icon">🛡️</span>
+            <div class="stat-number">99.99%</div>
+            <div class="stat-label">Cảm Giác Yên Tâm Khi Có Cậu</div>
+            <p class="stat-description">Cam kết Uptime cho tình yêu này. Luôn có mặt 24/7, được bảo mật bằng "Bank-level encryption" của sự tin tưởng.</p>
+          </div>
+          <div class="stat-card">
+            <span class="stat-icon">💎</span>
+            <div class="stat-number">∞</div>
+            <div class="stat-label">Nguồn Năng Lượng Cậu Mang Đến</div>
+            <p class="stat-description">Sự ấm áp, thấu hiểu, và cả những lúc trêu chọc làm tớ phát điên nhưng lại yêu hơn. Tổng giá trị: Không thể đong đếm.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Love Letter Section -->
+    <section class="letter-section">
+      <div class="container">
+        <!-- Envelope Trigger -->
+        <div class="envelope-wrapper" id="envelopeWrapper" role="button" tabindex="0" aria-label="Mở thư tình">
+          <div class="envelope" id="envelope">
+            <div class="envelope-body"></div>
+            <div class="envelope-flap"></div>
+            <div class="envelope-heart">💌</div>
+          </div>
+          <span class="envelope-label">Nhấn để mở thư 💕</span>
+        </div>
+
+        <!-- Full Letter -->
+        <div class="letter-container" id="letterContainer">
+          <h2 class="letter-header">Gửi Hà Phan Thanh Hải 💌</h2>
+          <div class="letter-body">
+            <p>Tớ vốn là người ít nói, đôi khi còn chẳng biết phải bắt đầu câu chuyện từ đâu. Nhưng không hiểu sao, mỗi khi ở bên cậu hay chỉ cần nghĩ về cậu thôi, trong lòng tớ lại có rất nhiều điều muốn sẻ chia. <em>Có lẽ vì cậu là người duy nhất khiến thế giới vốn dĩ tĩnh lặng của tớ trở nên xôn xao và đầy màu sắc đến thế</em>.</p>
+
+            <p>Tớ không phải kiểu người hay hứa hẹn những điều viển vông hay xa vời. Tớ chỉ muốn dành cho cậu những gì chân thành nhất mà tớ có. <strong>Đó là sự đồng hành</strong> — dù là khi cậu vui vẻ nhất hay những lúc cậu thấy mệt mỏi với cả thế giới, tớ vẫn sẽ ở đó, lặng lẽ bên cạnh, cùng cậu nấu một bữa cơm hay chỉ đơn giản là ngồi im lặng cạnh nhau để cậu biết rằng mình không bao giờ đơn độc.</p>
+
+            <p><strong>Tớ cũng muốn là sự bảo vệ của cậu.</strong> Tớ sẽ là "vùng an toàn" mà cậu có thể tìm về bất cứ lúc nào. Tớ sẽ trân trọng từng kỷ niệm nhỏ giữa hai đứa, giữ gìn chúng như những báu vật của riêng mình. Tớ không giỏi nói lời ngọt ngào, nhưng tớ sẽ dùng hành động để cậu cảm thấy được che chở và trân trọng mỗi ngày.</p>
+
+            <p>Cậu biết không, tình cảm của tớ dành cho cậu <em>không phải là một phút bốc đồng, mà là một sự gắn kết tự nhiên và bền bỉ</em>. Tớ muốn chúng mình cứ thế mà bước vào cuộc sống của nhau, mượt mà và bình yên, cho đến khi sự hiện diện của người này trở thành thói quen không thể thiếu của người kia.</p>
+
+            <p>Mọi thứ tớ làm, mọi điều tớ cố gắng, suy cho cùng cũng chỉ vì <strong>tớ thật lòng thích cậu</strong>. Tớ muốn fill đầy mỗi ngày của cậu bằng sự ấm áp và những nụ cười nhẹ nhàng nhất.</p>
+
+            <p><strong>Cảm ơn cậu vì đã xuất hiện trong cuộc đời tớ.</strong> 💖</p>
+          </div>
+          <div class="letter-signature">— Nhâm Gia Tuấn Anh —</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Love Layers Section -->
+    <section class="layers-section">
+      <div class="container">
+        <h2 class="section-title">Cấu Trúc Tình Yêu Của Chúng Mình 🏗️</h2>
+        <p class="section-subtitle">3 tầng Maximalism được xây dựng bằng tình yêu 💕</p>
+        <div class="layers-grid">
+          <div class="layer-card">
+            <span class="layer-icon">🤝</span>
+            <h3 class="layer-title">Real-Time Collaboration</h3>
+            <p class="layer-description">Cùng nhau nấu một bữa ăn lộn xộn, cùng nhau lên kế hoạch cho một chuyến đi điên rồ, hay chỉ đơn giản là cùng nhau im lặng đọc sách.</p>
+          </div>
+          <div class="layer-card">
+            <span class="layer-icon">🔗</span>
+            <h3 class="layer-title">Seamless Integrations</h3>
+            <p class="layer-description">Kết nối với gia đình, bạn bè của tớ, và tớ cũng sẽ "tích hợp" vào thế giới của cậu. Không có sự rời rạc nào, chỉ có sự hòa hợp tuyệt đối.</p>
+          </div>
+          <div class="layer-card">
+            <span class="layer-icon">🛡️</span>
+            <h3 class="layer-title">Enterprise Security</h3>
+            <p class="layer-description">Cậu là điều quý giá nhất mà tớ phải bảo vệ, không để bất kỳ điều gì làm tổn thương đến "vùng an toàn" của chúng mình.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Button & Hidden Message -->
+    <section style="text-align: center;">
+      <div class="container">
+        <button class="neon-button" id="loveButton">
+          Bấm vào đây nè 🥺
+        </button>
+        <div class="hidden-message" id="hiddenMessage">
+          Tớ thích cậu nhiều lắm đó 💗
+        </div>
+      </div>
+    </section>
+
+    <!-- Feature Cards -->
+    <section class="features-section">
+      <div class="container">
+        <h2 class="section-title">Things I Love About You ✨</h2>
+        <p class="section-subtitle">Những điều khiến tớ xao xuyến mỗi ngày 💕</p>
+        <div class="features-grid">
+          <div class="feature-card">
+            <span class="feature-icon">😊</span>
+            <h3 class="feature-title">Your Smile</h3>
+            <p class="feature-description">Nụ cười của cậu làm cả thế giới của tớ sáng lên</p>
+          </div>
+          <div class="feature-card">
+            <span class="feature-icon">🎶</span>
+            <h3 class="feature-title">Your Voice</h3>
+            <p class="feature-description">Giọng nói của cậu là âm nhạc đẹp nhất tớ từng nghe</p>
+          </div>
+          <div class="feature-card">
+            <span class="feature-icon">💖</span>
+            <h3 class="feature-title">Everything About You</h3>
+            <p class="feature-description">Mọi thứ về cậu đều khiến tớ xao xuyến mỗi ngày</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      Made with <span>💖</span> by Nhâm Gia Tuấn Anh
+    </footer>
+  </main>
+
+  <!-- Music Toggle -->
+  <button class="music-toggle" id="musicToggle" aria-label="Bật/tắt nhạc">🎵</button>
+
+  <!-- Background Music -->
+  <audio id="bgMusic" loop preload="auto">
+    <source src="nenvahoa.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- Background Music -->
+  <audio id="bgMusic" loop preload="auto">
+    <source src="nenvahoa.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    // Floating Hearts
+    const heartsContainer = document.getElementById('heartsContainer');
+    const heartEmojis = ['💖', '💕', '💗', '💓', '💝', '💘', '✨', '🔥', '⚡', '🌟'];
+
+    function createFloatingHeart() {
+      const heart = document.createElement('span');
+      heart.className = 'floating-heart';
+      heart.textContent = heartEmojis[Math.floor(Math.random() * heartEmojis.length)];
+      heart.style.left = Math.random() * 100 + '%';
+      heart.style.fontSize = (Math.random() * 2 + 1) + 'rem';
+      heart.style.animationDuration = (Math.random() * 8 + 8) + 's';
+      heart.style.animationDelay = Math.random() * 2 + 's';
+      heartsContainer.appendChild(heart);
+      setTimeout(() => heart.remove(), 16000);
+    }
+
+    setInterval(createFloatingHeart, 600);
+    for (let i = 0; i < 10; i++) {
+      setTimeout(createFloatingHeart, i * 150);
+    }
+
+    // Envelope Interaction
+    const envelopeWrapper = document.getElementById('envelopeWrapper');
+    const envelope = document.getElementById('envelope');
+    const letterContainer = document.getElementById('letterContainer');
+    let isEnvelopeOpened = false;
+
+    function openEnvelope() {
+      if (isEnvelopeOpened) return;
+      isEnvelopeOpened = true;
+      envelope.classList.add('opened');
+      setTimeout(() => {
+        letterContainer.classList.add('visible');
+      }, 600);
+    }
+
+    envelopeWrapper.addEventListener('click', openEnvelope);
+    envelopeWrapper.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        openEnvelope();
+      }
+    });
+
+    // Love Button
+    const loveButton = document.getElementById('loveButton');
+    const hiddenMessage = document.getElementById('hiddenMessage');
+    let isMessageShown = false;
+
+    loveButton.addEventListener('click', (e) => {
+      if (!isMessageShown) {
+        isMessageShown = true;
+        hiddenMessage.classList.add('visible');
+        createSparkles(e.clientX, e.clientY);
+      }
+    });
+
+    // Sparkle Effect
+    function createSparkles(x, y) {
+      const sparkles = ['✨', '💖', '💕', '⭐', '🌟', '💫', '🔥'];
+      for (let i = 0; i < 12; i++) {
+        const sparkle = document.createElement('span');
+        sparkle.className = 'sparkle';
+        sparkle.textContent = sparkles[Math.floor(Math.random() * sparkles.length)];
+        sparkle.style.left = x + 'px';
+        sparkle.style.top = y + 'px';
+        const angle = (Math.PI * 2 * i) / 12;
+        const distance = 80 + Math.random() * 60;
+        sparkle.style.setProperty('--tx', Math.cos(angle) * distance + 'px');
+        sparkle.style.setProperty('--ty', Math.sin(angle) * distance + 'px');
+        document.body.appendChild(sparkle);
+        setTimeout(() => sparkle.remove(), 1000);
+      }
+    }
+
+    // Background Music - Nến và Hoa by Rhymastic
+    const bgMusic = document.getElementById('bgMusic');
+    const musicToggle = document.getElementById('musicToggle');
+    let isPlaying = false;
+
+    function startMusic() {
+      bgMusic.volume = 0.4;
+      bgMusic.play().then(() => {
+        isPlaying = true;
+        musicToggle.classList.add('playing');
+        musicToggle.textContent = '🎶';
+      }).catch(err => {
+        console.log('Autoplay blocked:', err);
+      });
+    }
+
+    function stopMusic() {
+      bgMusic.pause();
+      isPlaying = false;
+      musicToggle.classList.remove('playing');
+      musicToggle.textContent = '🎵';
+    }
+
+    musicToggle.addEventListener('click', () => {
+      if (isPlaying) stopMusic();
+      else startMusic();
+    });
+
+    // Auto-start music on first user interaction
+    let musicStarted = false;
+    document.addEventListener('click', () => {
+      if (!musicStarted && !isPlaying) {
+        musicStarted = true;
+        startMusic();
+      }
+    }, { once: false });
+  </script>
+</body>
+</html>
